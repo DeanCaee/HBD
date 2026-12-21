@@ -466,10 +466,14 @@
 <body>
 
     <!-- ===============================================================
-         KONFIGURASI SURAT & UCAPAN (EDIT BAGIAN INI SESUAI KEINGINAN!)
+         KONFIGURASI SURAT & LAGU (EDIT BAGIAN INI SESUAI KEINGINAN!)
          =============================================================== -->
     <script>
         const DATA_UCAPAN = {
+            // Nama file MP3 atau link langsung ke file audio "Lilin Kecil - Monica Christiana"
+            urlLagu: "lilin-kecil.mp3",
+            judulLagu: "Lilin Kecil - Monica Christiana",
+
             // Nama orang yang berulang tahun
             namaPenerima: "For Siti Hanifah Sholikhatun(itis)",
 
@@ -488,11 +492,14 @@
             // Isi surat per paragraf (bebas ditambah atau dikurangi!)
             isiSurat: [
                 "Di umur yang ke 18 ini gw harap lu selalu dikelilingi hal-hal baik dan juga tumbuh menjadi lebih baik, mungkin ada kalanya lu jatuh namun gw yakin lu pasti bisa terus menerus bangkit dan menjadi lebih baik, dan semoga hal-hal yang lu harapkan akan segera terkabulkan.",
-				"Terimakasih lu udah mau jadi salah satu temen terbaik gw yang gw sayangi dan banggakan, ya malah gw nganggep lu udah kaya sodara gw sendiri, terus jadi temen terbaik gw ya yang mau dengerin semua cerita gw yang selalu dengerin yapping gw yang selalu ngasih gw saran, pokonya makasih buat selama ini sama maaf kalo kadang gw ngeluarin kata kata yang nyakitin hati lu ya....",
-				"Pokonya semangat terus buat kedepannya gw yakin lu bisa ngelakuin yang terbaik dan ya semangat pklnya kalo butuh bantuan just call me anjay, pokonya gw selalu berharap yang terbaik buat lu. Ya segini aja mungkin sebenernya bisa panjang tapi nanti lu males bacanya wkkwkw, gw gabisa nulis surat takutnya gakebaca jadi ss aja ini simpen difavorit janlup ya kapan lagi gw ngetik kek gini",
+                "Terimakasih lu udah mau jadi salah satu temen terbaik gw yang gw sayangi dan banggakan, ya malah gw nganggep lu udah kaya sodara gw sendiri, terus jadi temen terbaik gw ya yang mau dengerin semua cerita gw yang selalu dengerin yapping gw yang selalu ngasih gw saran, pokonya makasih buat selama ini sama maaf kalo kadang gw ngeluarin kata kata yang nyakitin hati lu ya....",
+                "Pokonya semangat terus buat kedepannya gw yakin lu bisa ngelakuin yang terbaik dan ya semangat pklnya kalo butuh bantuan just call me anjay, pokonya gw selalu berharap yang terbaik buat lu. Ya segini aja mungkin sebenernya bisa panjang tapi nanti lu males bacanya wkkwkw, gw gabisa nulis surat takutnya gakebaca jadi ss aja ini simpen difavorit janlup ya kapan lagi gw ngetik kek gini",
             ]
         };
     </script>
+
+    <!-- Elemen Audio untuk lagu "Lilin Kecil" - Monica Christiana -->
+    <audio id="bg-music" autoplay loop preload="auto"></audio>
 
     <!-- Latar Belakang Langit Berbintang & Bokeh -->
     <div class="sky-layer" id="sky-layer"></div>
@@ -500,10 +507,10 @@
     <!-- Kanvas Efek Konfeti -->
     <canvas id="fx-canvas"></canvas>
 
-    <!-- Tombol Musik / Efek Suara -->
+    <!-- Tombol Musik -->
     <button class="audio-btn" id="audio-toggle" aria-label="Atur Suara">
-        <span id="audio-icon">🔇</span>
-        <span id="audio-label" class="hidden sm:inline">Musik: Mati</span>
+        <span id="audio-icon">🔊</span>
+        <span id="audio-label" class="hidden sm:inline">Lilin Kecil: Nyala</span>
     </button>
 
     <!-- Kontainer Utama -->
@@ -514,29 +521,21 @@
             <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-amber-200/90 mb-2">
                 ✨ Special For Itis ✨
             </p>
-            <h1 id="intro-title" class="font-cursive-title text-5xl sm:text-6xl md:text-7xl text-amber-100 drop-shadow-md mb-2 min-h-[4rem] leading-tight">
-                <!-- Diisi oleh efek typewriter JS -->
-            </h1>
-            <p id="intro-subtitle" class="text-sm sm:text-base text-purple-100/85 max-w-md mb-6 min-h-[1.6rem]">
-                <!-- Diisi oleh JS -->
-            </p>
+            <h1 id="intro-title" class="font-cursive-title text-5xl sm:text-6xl md:text-7xl text-amber-100 drop-shadow-md mb-2 min-h-[4rem] leading-tight"></h1>
+            <p id="intro-subtitle" class="text-sm sm:text-base text-purple-100/85 max-w-md mb-6 min-h-[1.6rem]"></p>
 
             <!-- Kue Ulang Tahun SVG Estetik -->
             <div class="cake-wrapper" id="cake-interactive" title="Klik untuk meniup lilin!">
                 <svg viewBox="0 0 240 220" width="240" height="220" class="w-full h-full drop-shadow-2xl">
-                    <!-- Piring Kue -->
                     <ellipse cx="120" cy="196" rx="98" ry="14" fill="#f3e5f5" opacity="0.9" />
                     <ellipse cx="120" cy="193" rx="86" ry="10" fill="#ffffff" />
 
-                    <!-- Lapisan Bawah Kue -->
                     <rect x="44" y="132" width="152" height="58" rx="14" fill="#ff8fab" />
                     <path d="M44 146 Q62 162 80 146 T116 146 T152 146 T196 146 L196 132 L44 132 Z" fill="#fff0f3" />
 
-                    <!-- Lapisan Atas Kue -->
                     <rect x="64" y="88" width="112" height="48" rx="12" fill="#fb6f92" />
                     <path d="M64 102 Q78 116 92 102 T120 102 T148 102 T176 102 L176 88 L64 88 Z" fill="#ffe5ec" />
 
-                    <!-- Hiasan Mutiara Krim -->
                     <circle cx="56" cy="186" r="5" fill="#fff" />
                     <circle cx="76" cy="188" r="5" fill="#ffd166" />
                     <circle cx="98" cy="189" r="5" fill="#fff" />
@@ -572,11 +571,9 @@
                         <ellipse cx="147" cy="42" rx="3" ry="6" fill="#fff3b0" />
                     </g>
                 </svg>
-                <!-- Wadah asap muncul di sini -->
                 <div id="smoke-container" class="absolute inset-0 pointer-events-none"></div>
             </div>
 
-            <!-- Tombol Aksi Tahap 1 -->
             <div class="mt-6 flex flex-col items-center gap-3">
                 <button id="btn-blow" class="btn-glow text-sm sm:text-base flex items-center gap-2">
                     <span>💨</span> Tiup Lilin & Buat Permohonan
@@ -631,7 +628,6 @@
                     Untuk <span id="letter-recipient"></span>,
                 </p>
 
-                <!-- Paragraf surat di-render dari DATA_UCAPAN.isiSurat -->
                 <div id="letter-body" class="space-y-4"></div>
 
                 <div class="pt-5 text-right">
@@ -640,7 +636,6 @@
                 </div>
             </div>
 
-            <!-- Tombol Tutup / Putar Ulang -->
             <div class="mt-8 pt-4 border-t border-amber-800/15 flex flex-wrap justify-center gap-3 relative z-10">
                 <button id="btn-close-letter" class="px-5 py-2.5 rounded-full text-sm font-medium bg-amber-900/10 text-amber-900 hover:bg-amber-900/20 transition cursor-pointer">
                     Tutup Surat
@@ -656,7 +651,6 @@
          LOGIKA ANIMASI, KONFETI, AUDIO & SURAT
          =============================================================== -->
     <script>
-        // Referensi Elemen DOM
         const skyLayer = document.getElementById('sky-layer');
         const canvas = document.getElementById('fx-canvas');
         const ctx = canvas.getContext('2d');
@@ -684,23 +678,20 @@
         const btnCloseLetter = document.getElementById('btn-close-letter');
         const btnReplay = document.getElementById('btn-replay');
 
+        const bgMusic = document.getElementById('bg-music');
         const audioToggle = document.getElementById('audio-toggle');
         const audioIcon = document.getElementById('audio-icon');
         const audioLabel = document.getElementById('audio-label');
 
-        // Status Aplikasi
         let candlesBlown = false;
         let giftOpened = false;
-        let audioEnabled = false;
-        let audioCtx = null;
-        let melodyTimer = null;
+        let userMuted = false;
 
         // -------------------------------------------------------------
         // 1. Inisialisasi Latar Belakang Bintang & Bokeh
         // -------------------------------------------------------------
         function createSky() {
             skyLayer.innerHTML = '';
-            // Buat 55 bintang berkedip
             for (let i = 0; i < 55; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
@@ -714,7 +705,6 @@
                 skyLayer.appendChild(star);
             }
 
-            // Buat 8 partikel bokeh lembut
             const bokehColors = ['#ff8fab', '#ffd166', '#cdb4db', '#a2d2ff'];
             for (let i = 0; i < 8; i++) {
                 const b = document.createElement('div');
@@ -826,84 +816,73 @@
                 balloon.style.animationDelay = `${i * 0.16}s`;
                 document.body.appendChild(balloon);
 
-                // Bersihkan elemen setelah selesai terbang
                 setTimeout(() => balloon.remove(), 10000);
             }
         }
 
         // -------------------------------------------------------------
-        // 5. Web Audio API (Melodi Ulang Tahun & Efek Suara)
+        // 5. Pemutar Lagu "Lilin Kecil - Monica Christiana" (Autoplay)
         // -------------------------------------------------------------
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContextClass();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playNote(freq, startTime, duration, volume = 0.08) {
-            if (!audioCtx || !audioEnabled) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, startTime);
-
-            gain.gain.setValueAtTime(0.001, startTime);
-            gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(startTime);
-            osc.stop(startTime + duration);
-        }
-
-        // Melodi sederhana kotak musik "Happy Birthday"
-        function playBirthdayMelody() {
-            if (!audioEnabled) return;
-            initAudio();
-            const notes = [
-                { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.9 },
-                { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 0.9 },
-                { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 523.25, d: 0.5 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.5 }, { f: 293.66, d: 0.8 },
-                { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.2 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 1.0 }
-            ];
-
-            let t = audioCtx.currentTime + 0.05;
-            notes.forEach(n => {
-                playNote(n.f, t, n.d * 0.95, 0.075);
-                t += n.d;
-            });
-
-            clearTimeout(melodyTimer);
-            melodyTimer = setTimeout(() => {
-                if (audioEnabled) playBirthdayMelody();
-            }, (t - audioCtx.currentTime + 1.5) * 1000);
-        }
-
-        function playSparkleSound() {
-            if (!audioEnabled) return;
-            initAudio();
-            const freqs = [523.25, 659.25, 783.99, 1046.50];
-            freqs.forEach((f, idx) => {
-                playNote(f, audioCtx.currentTime + idx * 0.07, 0.35, 0.09);
-            });
-        }
-
-        audioToggle.addEventListener('click', () => {
-            audioEnabled = !audioEnabled;
-            if (audioEnabled) {
+        function syncAudioButtonUI() {
+            const labelText = DATA_UCAPAN.judulLagu || 'Lilin Kecil';
+            if (!userMuted && !bgMusic.paused) {
                 audioIcon.textContent = '🔊';
-                audioLabel.textContent = 'Musik: Nyala';
-                playBirthdayMelody();
-            } else {
+                audioLabel.textContent = `${labelText}: Nyala`;
+            } else if (userMuted) {
                 audioIcon.textContent = '🔇';
                 audioLabel.textContent = 'Musik: Mati';
-                clearTimeout(melodyTimer);
+            } else {
+                audioIcon.textContent = '🔈';
+                audioLabel.textContent = `Klik / Sentuh untuk Putar`;
             }
+        }
+
+        function setupMusicSource() {
+            if (DATA_UCAPAN.urlLagu) {
+                bgMusic.src = DATA_UCAPAN.urlLagu;
+                bgMusic.volume = 0.85;
+            }
+            if (DATA_UCAPAN.judulLagu) {
+                audioToggle.title = DATA_UCAPAN.judulLagu;
+            }
+        }
+
+        async function playLilinKecil() {
+            if (userMuted || !bgMusic.src) return;
+            try {
+                await bgMusic.play();
+                syncAudioButtonUI();
+            } catch (_) {
+                // Jika browser menahan autoplay sebelum ada interaksi pengguna
+                syncAudioButtonUI();
+            }
+        }
+
+        audioToggle.addEventListener('click', async () => {
+            if (!bgMusic.src) return;
+            if (bgMusic.paused) {
+                userMuted = false;
+                await playLilinKecil();
+            } else {
+                userMuted = true;
+                bgMusic.pause();
+                syncAudioButtonUI();
+            }
+        });
+
+        bgMusic.addEventListener('play', syncAudioButtonUI);
+        bgMusic.addEventListener('pause', syncAudioButtonUI);
+        bgMusic.addEventListener('error', () => {
+            audioIcon.textContent = '⚠️';
+            audioLabel.textContent = 'File lagu belum ditemukan';
+        });
+
+        ['pointerdown', 'keydown', 'touchstart'].forEach(evtName => {
+            document.addEventListener(evtName, () => {
+                if (!userMuted && bgMusic.paused) {
+                    playLilinKecil();
+                }
+            }, { passive: true });
         });
 
         // -------------------------------------------------------------
@@ -912,11 +891,10 @@
         function blowCandles() {
             if (candlesBlown) return;
             candlesBlown = true;
+            playLilinKecil();
 
-            // Matikan semua api lilin
             document.querySelectorAll('.flame').forEach(f => f.classList.add('extinguished'));
 
-            // Munculkan efek asap di atas 3 lilin
             const positions = [93, 120, 147];
             positions.forEach(xPos => {
                 for (let i = 0; i < 4; i++) {
@@ -931,12 +909,9 @@
                 }
             });
 
-            // Efek perayaan
-            playSparkleSound();
             launchConfetti(140, canvas.width / 2, canvas.height * 0.48);
             releaseBalloons(14);
 
-            // Ubah pesan & tombol
             introSubtitle.textContent = 'Yeay! Semoga semua harapanmu terkabul ✨';
             btnBlow.classList.add('hidden');
             btnToGift.classList.remove('hidden');
@@ -946,8 +921,8 @@
         cakeInteractive.addEventListener('click', blowCandles);
         btnBlow.addEventListener('click', blowCandles);
 
-        // Pindah ke Tahap 2 (Kotak Kado)
         btnToGift.addEventListener('click', () => {
+            playLilinKecil();
             stageCake.classList.add('hidden-stage');
             setTimeout(() => {
                 stageGift.classList.remove('hidden-stage');
@@ -960,14 +935,12 @@
         function openGift() {
             if (giftOpened) return;
             giftOpened = true;
+            playLilinKecil();
             giftBox.classList.add('opened');
             btnOpenGift.classList.add('opacity-0', 'pointer-events-none');
 
-            // Letupan konfeti & kilauan
-            playSparkleSound();
             launchConfetti(180, canvas.width / 2, canvas.height * 0.52);
 
-            // Munculkan surat dari dalam kado
             setTimeout(() => {
                 showLetter();
             }, 850);
@@ -999,7 +972,6 @@
             letterOverlay.classList.add('visible');
             letterOverlay.setAttribute('aria-hidden', 'false');
 
-            // Animasi muncul bertahap tiap paragraf surat
             const paragraphs = letterBody.querySelectorAll('.letter-paragraph');
             paragraphs.forEach((p, idx) => {
                 setTimeout(() => {
@@ -1019,6 +991,8 @@
         function resetExperience() {
             candlesBlown = false;
             giftOpened = false;
+            userMuted = false;
+            playLilinKecil();
 
             letterOverlay.classList.remove('visible');
             stageGift.classList.add('hidden-stage');
@@ -1047,6 +1021,9 @@
         window.addEventListener('load', () => {
             createSky();
             renderLetterData();
+            setupMusicSource();
+            syncAudioButtonUI();
+            playLilinKecil();
             typeText(introTitle, `Selamat Ulang Tahun!`, 75, () => {
                 introSubtitle.textContent = DATA_UCAPAN.sapaanPembuka;
             });
