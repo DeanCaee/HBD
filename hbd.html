@@ -359,7 +359,7 @@
             max-height: 86vh;
             overflow-y: auto;
             border-radius: 20px;
-            padding: 36px 32px;
+            padding: 36px 32px 46px; 
             position: relative;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(180, 140, 100, 0.25);
             background-image:
@@ -378,12 +378,14 @@
         .letter-card::before {
             content: '';
             position: absolute;
-            inset: 12px;
+            top: 12px;      
+            right: 12px;
+            bottom: -68px;  
+            left: 12px;
             border: 1px dashed rgba(180, 130, 100, 0.45);
             border-radius: 14px;
             pointer-events: none;
         }
-
         /* Custom Scrollbar untuk Surat */
         .letter-card::-webkit-scrollbar { width: 6px; }
         .letter-card::-webkit-scrollbar-thumb {
